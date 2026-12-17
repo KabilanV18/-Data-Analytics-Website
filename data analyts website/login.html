@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up &amp; Login — Lucent Analytics</title>
+  <meta name="description" content="Sign up or log in with your Name, Gmail ID, and Password to access Lucent Analytics.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>try{if(localStorage.getItem('lucent_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body id="top" class="login-body">
+  <a class="skip-link" href="#login-main">Skip to sign up or login</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/login" aria-label="Lucent Analytics">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#0D1B34"/>
+          <rect x="6.5" y="17" width="4" height="8.5" rx="1.2" fill="#4D8BFF"/>
+          <rect x="13.5" y="12" width="4" height="13.5" rx="1.2" fill="#0055FF"/>
+          <rect x="20.5" y="6.5" width="4" height="19" rx="1.2" fill="#FAF9F6"/>
+          <path d="M8.5 14L15.5 9.5L22.5 5" stroke="#4D8BFF" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span>Lucent Analytics</span>
+      </a>
+
+      <div class="header-actions">
+        <div class="auth-header-pill" role="tablist" aria-label="Account access mode">
+          <button id="hdr-login-btn" class="auth-pill-btn" type="button" role="tab" aria-selected="false" data-auth-mode="login">Login</button>
+          <button id="hdr-signup-btn" class="auth-pill-btn is-active" type="button" role="tab" aria-selected="true" data-auth-mode="register">Sign Up</button>
+        </div>
+        <a class="btn btn-primary btn-sm" href="mailto:lucentanalytics@gmail.com">Quick Demo</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+          <svg data-theme-sun width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg data-theme-moon width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" hidden><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="login-main">
+    <section class="tc-auth-hero">
+      <div class="container tc-hero-grid">
+        <div class="tc-hero-copy">
+          <p class="tc-tagline">Turn complex data into clear decisions.</p>
+          <h1 class="tc-headline">
+            Data Analytics &amp; BI Platform for Confident Business Decisions
+          </h1>
+
+          <ul class="tc-feature-grid" aria-label="Core analytics capabilities">
+            <li><span class="tc-star" aria-hidden="true">✦</span> Custom BI Dashboards</li>
+            <li><span class="tc-star" aria-hidden="true">✦</span> Data Engineering</li>
+            <li><span class="tc-star" aria-hidden="true">✦</span> Reporting Automation</li>
+            <li><span class="tc-star" aria-hidden="true">✦</span> Predictive Forecasting</li>
+            <li><span class="tc-star" aria-hidden="true">✦</span> Metric Governance</li>
+            <li><span class="tc-star" aria-hidden="true">✦</span> Analytics Audits</li>
+            <li><span class="tc-star" aria-hidden="true">✦</span> Warehouse Pipelines</li>
+            <li><span class="tc-star" aria-hidden="true">✦</span> Executive Telemetry</li>
+          </ul>
+
+          <div class="tc-hero-actions">
+            <button type="button" class="tc-btn-outline" data-focus-mode="register">Free Sign Up</button>
+            <button type="button" class="tc-btn-white" data-focus-mode="login">Member Login</button>
+          </div>
+
+          <p class="tc-subnote">
+            Sign up with your Name, <code>@gmail.com</code> email ID, and password to enter the Lucent Analytics portal.
+          </p>
+        </div>
+
+        <section class="tc-auth-panel" aria-labelledby="auth-panel-title">
+          <div class="tc-panel-header">
+            <span class="tc-bolt" aria-hidden="true">⚡</span>
+            <h2 id="auth-panel-title">Instant Signup</h2>
+            <span class="tc-bolt" aria-hidden="true">⚡</span>
+          </div>
+
+          <form id="gmail-login-form" class="tc-form" novalidate>
+            <div id="login-status" class="form-alert tc-alert" role="status" aria-live="polite" hidden></div>
+
+            <div class="tc-field" id="name-field-wrap">
+              <label for="login-display-name">Your Name</label>
+              <input id="login-display-name" name="fullName" type="text" autocomplete="name" maxlength="120" placeholder="Enter your full name" required aria-describedby="login-name-error">
+              <span id="login-name-error" class="tc-field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="tc-field">
+              <label for="login-gmail-email">Gmail Address</label>
+              <input id="login-gmail-email" name="email" type="email" autocomplete="email" maxlength="255" placeholder="yourname@gmail.com" required aria-describedby="login-email-error">
+              <span id="login-email-error" class="tc-field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="tc-field">
+              <label for="login-password">Password <span id="password-hint-inline" class="tc-label-hint">(min 6 chars)</span></label>
+              <div class="tc-password-wrap">
+                <input id="login-password" name="password" type="password" autocomplete="new-password" minlength="6" maxlength="128" placeholder="Enter your password" required aria-describedby="login-password-error">
+                <button id="toggle-password-btn" class="tc-password-toggle" type="button" aria-label="Show password">Show</button>
+              </div>
+              <span id="login-password-error" class="tc-field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="tc-submit-row">
+              <span id="mode-switch-hint" class="tc-switch-inline">
+                Already have an account? <button type="button" class="tc-inline-link" data-auth-mode="login">Login</button>
+              </span>
+              <button id="gmail-submit-btn" class="tc-btn-amber" type="submit">
+                Free Sign Up
+              </button>
+            </div>
+          </form>
+
+          <p class="tc-terms-note">
+            By signing up you agree to store your name and Gmail ID in our SQLite portal database. Questions? <a href="mailto:lucentanalytics@gmail.com">lucentanalytics@gmail.com</a>
+          </p>
+
+          <div id="google-oauth-section" hidden>
+            <div class="tc-divider"><span>or continue with Google OAuth</span></div>
+            <div class="tc-oauth-slot">
+              <div id="google-signin-button" class="google-btn-slot"></div>
+              <p id="google-btn-fallback" class="tc-oauth-hint">Verified by Google Identity Services</p>
+            </div>
+          </div>
+
+          <div id="setup-status-box" class="setup-checklist" hidden>
+            <div class="setup-checklist-title">Database Connection Notice</div>
+            <ul class="setup-status-list">
+              <li id="status-mysql-row" class="setup-item">
+                <span class="setup-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>SQLite Database</strong>
+                  <span id="status-mysql-text">Checking connection…</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="tc-trust-footer">
+      <div class="container tc-trust-grid">
+        <div class="tc-trust-card">
+          <strong>SQLite Database Storage</strong>
+          <p>Visitor names, Gmail IDs, and sign-in timestamps are recorded directly in <code>data/lucent_analytics.db</code>.</p>
+        </div>
+        <div class="tc-trust-card">
+          <strong>Hashed Password Security</strong>
+          <p>Passwords are salted and hashed before persistence — never stored in plain text.</p>
+        </div>
+        <div class="tc-trust-card">
+          <strong>Lucent Analytics Support</strong>
+          <p>Ondipudur, Coimbatore, Tamil Nadu, India · <a href="mailto:lucentanalytics@gmail.com">lucentanalytics@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+
+    <form name="gmail-signups" method="POST" data-netlify="true" hidden>
+      <input type="text" name="fullName">
+      <input type="email" name="email">
+      <input type="text" name="actionType">
+    </form>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var mode = 'register';
+      var useStaticAuth = false;
+      var form = document.getElementById('gmail-login-form');
+      var panelTitle = document.getElementById('auth-panel-title');
+      var bolts = document.querySelectorAll('.tc-bolt');
+      var statusBox = document.getElementById('login-status');
+      var nameWrap = document.getElementById('name-field-wrap');
+      var nameInput = document.getElementById('login-display-name');
+      var emailInput = document.getElementById('login-gmail-email');
+      var passwordInput = document.getElementById('login-password');
+      var passwordHint = document.getElementById('password-hint-inline');
+      var togglePwdBtn = document.getElementById('toggle-password-btn');
+      var nameError = document.getElementById('login-name-error');
+      var emailError = document.getElementById('login-email-error');
+      var passwordError = document.getElementById('login-password-error');
+      var submitBtn = document.getElementById('gmail-submit-btn');
+      var switchHint = document.getElementById('mode-switch-hint');
+
+      var oauthSection = document.getElementById('google-oauth-section');
+      var gsiSlot = document.getElementById('google-signin-button');
+      var fallbackHint = document.getElementById('google-btn-fallback');
+      var setupBox = document.getElementById('setup-status-box');
+      var mysqlRow = document.getElementById('status-mysql-row');
+      var mysqlText = document.getElementById('status-mysql-text');
+
+      var params = new URLSearchParams(window.location.search);
+      var nextUrl = params.get('next') || '/';
+      if (!nextUrl.startsWith('/') || nextUrl.startsWith('//') || nextUrl.startsWith('/\\')) {
+        nextUrl = '/';
+      }
+
+      function showAlert(type, message) {
+        statusBox.hidden = false;
+        statusBox.className = 'form-alert tc-alert ' + (type === 'success' ? 'form-alert-success' : 'form-alert-error');
+        statusBox.textContent = message;
+      }
+
+      function isValidGmail(email) {
+        return /^[^\s@]+@(gmail|googlemail)\.com$/i.test(email.trim());
+      }
+
+      function setFieldState(inputEl, errEl, msg) {
+        if (msg) {
+          inputEl.setAttribute('aria-invalid', 'true');
+          errEl.textContent = msg;
+        } else {
+          inputEl.removeAttribute('aria-invalid');
+          errEl.textContent = '';
+        }
+      }
+
+      function bindModeTriggers() {
+        document.querySelectorAll('[data-auth-mode]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setMode(btn.getAttribute('data-auth-mode'));
+          });
+        });
+      }
+
+      function setMode(nextMode, focusFirst) {
+        mode = nextMode === 'login' ? 'login' : 'register';
+        document.querySelectorAll('.auth-pill-btn[data-auth-mode]').forEach(function (btn) {
+          var active = btn.getAttribute('data-auth-mode') === mode;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        statusBox.hidden = true;
+        setFieldState(nameInput, nameError, '');
+        setFieldState(emailInput, emailError, '');
+        setFieldState(passwordInput, passwordError, '');
+
+        if (mode === 'register') {
+          panelTitle.textContent = 'Instant Signup';
+          bolts.forEach(function (b) { b.hidden = false; });
+          nameWrap.hidden = false;
+          nameInput.required = true;
+          passwordInput.setAttribute('autocomplete', 'new-password');
+          passwordHint.hidden = false;
+          submitBtn.textContent = 'Free Sign Up';
+          switchHint.innerHTML = 'Already registered? <button type="button" class="tc-inline-link" data-auth-mode="login">Login</button>';
+          if (focusFirst) nameInput.focus();
+        } else {
+          panelTitle.textContent = 'Member Login';
+          bolts.forEach(function (b) { b.hidden = true; });
+          nameWrap.hidden = true;
+          nameInput.required = false;
+          passwordInput.setAttribute('autocomplete', 'current-password');
+          passwordHint.hidden = true;
+          submitBtn.textContent = 'Login';
+          switchHint.innerHTML = 'New visitor? <button type="button" class="tc-inline-link" data-auth-mode="register">Sign Up</button>';
+          if (focusFirst) emailInput.focus();
+        }
+
+        switchHint.querySelectorAll('[data-auth-mode]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setMode(btn.getAttribute('data-auth-mode'), true);
+          });
+        });
+      }
+
+      bindModeTriggers();
+
+      document.querySelectorAll('[data-focus-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setMode(btn.getAttribute('data-focus-mode'), true);
+        });
+      });
+
+      togglePwdBtn.addEventListener('click', function () {
+        var isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        togglePwdBtn.textContent = isHidden ? 'Hide' : 'Show';
+        togglePwdBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      });
+
+      nameInput.addEventListener('input', function () {
+        if (nameInput.getAttribute('aria-invalid') === 'true' && nameInput.value.trim().length >= 2) {
+          setFieldState(nameInput, nameError, '');
+        }
+      });
+
+      emailInput.addEventListener('input', function () {
+        if (emailInput.getAttribute('aria-invalid') === 'true' && isValidGmail(emailInput.value)) {
+          setFieldState(emailInput, emailError, '');
+        }
+      });
+
+      passwordInput.addEventListener('input', function () {
+        var ok = mode === 'register' ? passwordInput.value.length >= 6 : passwordInput.value.length > 0;
+        if (passwordInput.getAttribute('aria-invalid') === 'true' && ok) {
+          setFieldState(passwordInput, passwordError, '');
+        }
+      });
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        var fullName = nameInput.value.trim();
+        var email = emailInput.value.trim().toLowerCase();
+        var password = passwordInput.value;
+        var firstInvalid = null;
+
+        if (mode === 'register') {
+          if (fullName.length < 2) {
+            setFieldState(nameInput, nameError, 'Please enter your name (at least 2 characters).');
+            firstInvalid = nameInput;
+          } else {
+            setFieldState(nameInput, nameError, '');
+          }
+        }
+
+        if (!isValidGmail(email)) {
+          setFieldState(emailInput, emailError, 'Please enter a valid @gmail.com email address.');
+          if (!firstInvalid) firstInvalid = emailInput;
+        } else {
+          setFieldState(emailInput, emailError, '');
+        }
+
+        if (mode === 'register' && (password.length < 6 || password.length > 128)) {
+          setFieldState(passwordInput, passwordError, 'Password must be at least 6 characters.');
+          if (!firstInvalid) firstInvalid = passwordInput;
+        } else if (mode === 'login' && !password) {
+          setFieldState(passwordInput, passwordError, 'Please enter your password.');
+          if (!firstInvalid) firstInvalid = passwordInput;
+        } else {
+          setFieldState(passwordInput, passwordError, '');
+        }
+
+        if (firstInvalid) {
+          showAlert('error', 'Please review the highlighted fields before continuing.');
+          firstInvalid.focus();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        showAlert('success', mode === 'register' ? (useStaticAuth ? 'Creating your account…' : 'Saving your details to SQLite…') : 'Verifying credentials…');
+
+        if (useStaticAuth) {
+          try {
+            var raw = email + ':' + password;
+            var pwdHash = '';
+            if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+              var buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+              pwdHash = Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+            } else {
+              pwdHash = btoa(unescape(encodeURIComponent(raw)));
+            }
+
+            var users = {};
+            try { users = JSON.parse(localStorage.getItem('lucent_netlify_users') || '{}') || {}; } catch (e) { users = {}; }
+            var userRecord = null;
+
+            if (mode === 'register') {
+              if (users[email]) {
+                setMode('login');
+                showAlert('error', 'An account with this Gmail already exists. Please Login.');
+                submitBtn.disabled = false;
+                return;
+              }
+              userRecord = { name: fullName, email: email, passwordHash: pwdHash, createdAt: new Date().toISOString() };
+              users[email] = userRecord;
+              localStorage.setItem('lucent_netlify_users', JSON.stringify(users));
+            } else {
+              var existing = users[email];
+              if (!existing) {
+                setMode('register');
+                showAlert('error', 'No account found for this Gmail ID. Please Sign Up first.');
+                submitBtn.disabled = false;
+                return;
+              }
+              if (existing.passwordHash !== pwdHash) {
+                showAlert('error', 'Incorrect password. Please try again.');
+                submitBtn.disabled = false;
+                return;
+              }
+              userRecord = existing;
+            }
+
+            try {
+              var formBody = new URLSearchParams({
+                'form-name': 'gmail-signups',
+                fullName: userRecord.name,
+                email: userRecord.email,
+                actionType: mode
+              });
+              await fetch('/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formBody.toString()
+              });
+            } catch (nfErr) {}
+
+            localStorage.setItem('lucent_netlify_session', JSON.stringify({
+              name: userRecord.name,
+              email: userRecord.email,
+              picture: ''
+            }));
+
+            showAlert('success', 'Welcome, ' + userRecord.name + '! Entering website…');
+            window.location.assign(nextUrl === '/login.html' ? '/index.html' : (nextUrl || '/index.html'));
+          } catch (err) {
+            showAlert('error', 'Could not complete sign-in in browser storage.');
+            submitBtn.disabled = false;
+          }
+          return;
+        }
+
+        var endpoint = mode === 'register' ? '/api/auth/register' : '/api/auth/gmail-login';
+        var bodyPayload = {
+          email: email,
+          password: password,
+          next: nextUrl
+        };
+        if (mode === 'register') {
+          bodyPayload.fullName = fullName;
+        }
+
+        try {
+          var res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(bodyPayload)
+          });
+
+          var data = await res.json().catch(function () { return {}; });
+          if (!res.ok || !data.ok) {
+            if (data.code === 'EMAIL_EXISTS') {
+              setMode('login');
+            } else if (data.code === 'USER_NOT_FOUND' || data.code === 'PASSWORD_NOT_SET') {
+              setMode('register');
+            }
+            showAlert('error', data.error || 'Authentication failed. Please check your details.');
+            submitBtn.disabled = false;
+            return;
+          }
+
+          showAlert('success', 'Welcome, ' + (data.user.name || data.user.email) + '! Entering website…');
+          window.location.assign(data.redirectTo || '/');
+        } catch (err) {
+          showAlert('error', 'Network error while connecting to the server on port 3000.');
+          submitBtn.disabled = false;
+        }
+      });
+
+      async function handleGoogleCredential(response) {
+        if (!response || !response.credential) {
+          showAlert('error', 'Google did not return a sign-in credential. Please try again.');
+          return;
+        }
+
+        showAlert('success', 'Verifying your Google account and saving to SQLite…');
+
+        try {
+          var res = await fetch('/api/auth/google', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              credential: response.credential,
+              displayName: nameInput ? nameInput.value.trim() : '',
+              next: nextUrl
+            })
+          });
+
+          var data = await res.json().catch(function () { return {}; });
+          if (!res.ok || !data.ok) {
+            showAlert('error', data.error || 'Sign-in could not be completed. Please try again.');
+            return;
+          }
+
+          showAlert('success', 'Signed in as ' + (data.user.name || data.user.email) + '. Redirecting…');
+          window.location.assign(data.redirectTo || '/');
+        } catch (err) {
+          showAlert('error', 'Network error while signing in. Confirm server.py is running on port 3000.');
+        }
+      }
+
+      function renderGoogleButton(clientId) {
+        if (!window.google || !window.google.accounts || !window.google.accounts.id) {
+          return false;
+        }
+
+        gsiSlot.innerHTML = '';
+        window.google.accounts.id.initialize({
+          client_id: clientId,
+          callback: handleGoogleCredential,
+          ux_mode: 'popup'
+        });
+        window.google.accounts.id.renderButton(gsiSlot, {
+          type: 'standard',
+          theme: 'outline',
+          size: 'large',
+          text: 'continue_with',
+          shape: 'rectangular',
+          width: 320
+        });
+        return true;
+      }
+
+      async function bootstrapLogin() {
+        try {
+          var res = await fetch('/api/auth/config', { cache: 'no-store' });
+          if (res.status === 404 || res.status === 405) {
+            useStaticAuth = true;
+            setupBox.hidden = true;
+            oauthSection.hidden = true;
+            try {
+              if (localStorage.getItem('lucent_netlify_session')) {
+                window.location.replace(nextUrl === '/login.html' ? '/index.html' : (nextUrl || '/index.html'));
+              }
+            } catch (e) {}
+            return;
+          }
+          var cfg = await res.json();
+
+          var dbOk = Boolean(cfg.dbConnected !== undefined ? cfg.dbConnected : cfg.mysqlConnected);
+          mysqlRow.classList.toggle('is-ok', dbOk);
+          mysqlText.textContent = dbOk ? 'Connected' : (cfg.dbMessage || cfg.mysqlMessage || 'Not connected');
+          setupBox.hidden = dbOk;
+
+          var googleOk = Boolean(cfg.googleClientIdConfigured && cfg.googleClientId);
+          if (!googleOk) {
+            oauthSection.hidden = true;
+            return;
+          }
+
+          oauthSection.hidden = false;
+          var attempts = 0;
+          var timer = window.setInterval(function () {
+            attempts += 1;
+            if (renderGoogleButton(cfg.googleClientId)) {
+              window.clearInterval(timer);
+            } else if (attempts > 40) {
+              window.clearInterval(timer);
+              fallbackHint.textContent = 'Could not load Google Sign-In script.';
+            }
+          }, 150);
+        } catch (err) {
+          setupBox.hidden = false;
+          mysqlText.textContent = 'Backend server unreachable on port 3000';
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', bootstrapLogin);
+    })();
+  </script>
+</body>
+</html>

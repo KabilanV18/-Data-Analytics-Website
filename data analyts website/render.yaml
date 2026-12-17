@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: lucent-analytics
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn server:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60
+    healthCheckPath: /api/health
+    envVars:
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: SQLITE_DB_PATH
+        value: data/lucent_analytics.db
+      - key: ADMIN_EMAILS
+        value: lucentanalytics@gmail.com,kabilanvellaiyan@gmail.com
+      - key: ALLOW_ONLY_GMAIL
+        value: "false"
+      - key: GOOGLE_CLIENT_ID
+        sync: false
